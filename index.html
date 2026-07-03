@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEPH Bike Co-op — Northeast Park Hill</title>
+<meta name="description" content="A bike co-op built by this neighborhood, for this neighborhood. Neighbor-owned, neighbor-run bike shop coming to Northeast Park Hill, Denver.">
+<link rel="icon" href="images/hero.png">
+<style>
+  :root {
+    --green: #2d5a3d;
+    --orange: #e07b2a;
+    --cream: #f5f2eb;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: #262620;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3 {
+    font-family: Georgia, 'Times New Roman', serif;
+    color: var(--green);
+    margin-top: 0;
+  }
+
+  a { color: var(--orange); }
+
+  .wrap {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Header */
+  header {
+    background: var(--cream);
+    border-bottom: 1px solid rgba(45, 90, 61, 0.15);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  header .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: bold;
+    color: var(--green);
+    text-decoration: none;
+    font-size: 1.15rem;
+  }
+
+  .brand img {
+    height: 40px;
+    width: 40px;
+    object-fit: contain;
+  }
+
+  nav a {
+    margin-left: 24px;
+    color: var(--green);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.95rem;
+  }
+
+  nav a:hover { color: var(--orange); }
+
+  /* Hero */
+  .hero {
+    padding: 56px 0 48px;
+    text-align: center;
+  }
+
+  .hero img {
+    width: 200px;
+    max-width: 60vw;
+    margin-bottom: 24px;
+  }
+
+  .tag {
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--orange);
+    font-weight: bold;
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+  }
+
+  .hero h1 {
+    font-size: 2.4rem;
+    max-width: 780px;
+    margin: 0 auto 20px;
+  }
+
+  .hero p.lead {
+    max-width: 640px;
+    margin: 0 auto 32px;
+    font-size: 1.1rem;
+  }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 14px 28px;
+    border-radius: 6px;
+    font-weight: bold;
+    text-decoration: none;
+    font-size: 1rem;
+  }
+
+  .btn-primary {
+    background: var(--orange);
+    color: #fff;
+  }
+
+  .btn-primary:hover { background: #c76a1e; }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--green);
+    border: 2px solid var(--green);
+  }
+
+  .btn-secondary:hover { background: var(--green); color: #fff; }
+
+  /* What we're building */
+  .building {
+    background: #fff;
+    padding: 56px 0;
+  }
+
+  .building .wrap { text-align: center; }
+
+  .building h2 { font-size: 1.9rem; }
+
+  .building > .wrap > p {
+    max-width: 700px;
+    margin: 0 auto 40px;
+    font-size: 1.05rem;
+  }
+
+  .programs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    text-align: left;
+  }
+
+  .program {
+    background: var(--cream);
+    border-radius: 10px;
+    padding: 28px 24px;
+    border-top: 4px solid var(--orange);
+  }
+
+  .program h3 {
+    font-size: 1.15rem;
+    margin-bottom: 8px;
+  }
+
+  .program p {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+
+  /* Get involved */
+  .involved {
+    padding: 56px 0;
+    text-align: center;
+  }
+
+  .involved h2 { font-size: 1.9rem; }
+
+  .involved p.lead {
+    max-width: 600px;
+    margin: 0 auto 28px;
+    font-size: 1.05rem;
+  }
+
+  .note {
+    max-width: 520px;
+    margin: 28px auto 0;
+    font-size: 0.85rem;
+    color: #55554a;
+  }
+
+  /* Footer */
+  footer {
+    background: var(--green);
+    color: var(--cream);
+    padding: 40px 0;
+  }
+
+  footer .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  footer .brand-line {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: bold;
+  }
+
+  footer a {
+    color: var(--cream);
+    text-decoration: underline;
+  }
+
+  footer .fine {
+    width: 100%;
+    font-size: 0.8rem;
+    opacity: 0.75;
+    margin-top: 16px;
+  }
+
+  @media (max-width: 720px) {
+    .programs { grid-template-columns: 1fr; }
+    nav a { margin-left: 16px; }
+    .hero h1 { font-size: 1.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <img src="images/hero.png" alt="NEPH Bike Co-op logo">
+      NEPH Bike Co-op
+    </a>
+    <nav>
+      <a href="#building">What We're Building</a>
+      <a href="#involved">Get Involved</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <img src="images/hero.png" alt="NEPH Bike Co-op — heart-shaped logo with handlebars, est. 2026">
+    <div class="tag">Neighbor-owned &middot; Neighbor-run</div>
+    <h1>A bike co-op built by this neighborhood, for this neighborhood.</h1>
+    <p class="lead">Neighbor-owned, neighbor-run. Free or low-cost repairs, a youth build program, and a space where people from this zip code call the shots.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="https://forms.gle/ukgVXBquQMM1SGNKA" target="_blank" rel="noopener">Fill Out Our Interest Form</a>
+      <a class="btn btn-secondary" href="https://northeast-park-hill-bike-co-op-28vvx2.subscribepage.io" target="_blank" rel="noopener">Join the Email List</a>
+    </div>
+  </div>
+</section>
+
+<section class="building" id="building">
+  <div class="wrap">
+    <h2>What we're building</h2>
+    <p>Northeast Park Hill has the people. It has the need. What it doesn't have yet is a dedicated space where neighbors can show up, fix a bike, and pass something down to the next generation.</p>
+    <div class="programs">
+      <div class="program">
+        <h3>Free &amp; low-cost repair</h3>
+        <p>A shop where neighbors can fix a bike without it costing a week's groceries.</p>
+      </div>
+      <div class="program">
+        <h3>Build-A-Bike youth program</h3>
+        <p>Kids learn to build and maintain their own bike alongside a mentor from the neighborhood.</p>
+      </div>
+      <div class="program">
+        <h3>A space to wrench &amp; hang out</h3>
+        <p>Bikes get people to work, school, and each other. This is where that happens.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="involved" id="involved">
+  <div class="wrap">
+    <h2>We're getting started. Get on the list.</h2>
+    <p class="lead">Tell us where you're at and how you'd like to be part of it — no pressure, no commitment yet.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="https://forms.gle/ukgVXBquQMM1SGNKA" target="_blank" rel="noopener">Interest Form</a>
+      <a class="btn btn-secondary" href="https://northeast-park-hill-bike-co-op-28vvx2.subscribepage.io" target="_blank" rel="noopener">Subscribe</a>
+    </div>
+    <p class="note">We'll keep you posted as things develop and send a confirmation right away — check your spam folder if you don't see it. Your info stays with us. We won't share it, sell it, or spam you. This is neighbor-to-neighbor.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand-line">NEPH Bike Co-op</div>
+    <div>Northeast Park Hill &middot; Denver, CO</div>
+    <div><a href="https://forms.gle/ukgVXBquQMM1SGNKA" target="_blank" rel="noopener">Get Involved</a></div>
+    <div class="fine">&copy; 2026 NEPH Bike Co-op. Coming to the neighborhood.</div>
+  </div>
+</footer>
+
+</body>
+</html>
